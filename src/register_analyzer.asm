@@ -1,5 +1,4 @@
 section .data
-    
     value_a     dq 100
     value_b     dq 250
     value_c     dq 500
@@ -21,14 +20,14 @@ section .text
 
 main:
     mov rbp, rsp
-    ;ATask 1: Register Assignment
+    ;ATask 1
     mov rax, [value_a]
     mov rbx, [value_b]
     mov rcx, [value_c] 
     mov al,  [byte_data]
     mov dx,  [word_data]
 
-    ;ATask 2: Register Relationships Experiment
+    ;ATask 2
     mov rax, 0x123456789ABCDEF0 
     mov al,  0x55               
     mov ax,  0x1122 
@@ -62,7 +61,18 @@ main:
 
     mov rax, [rbx + 32]         
     mov [res_elem4], rax
+    ;zf
+    mov rax, 25
+    sub rax, 25
 
-    ; Exit program cleanly
+    ;sf
+    mov ax, 3
+    sub ax, 5             
+
+    ;of
+    mov al, 127
+    add al, 1     
+
+    
     xor eax, eax
     ret
