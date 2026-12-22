@@ -1,15 +1,28 @@
 section .data
-    value_a     dq 100
-    value_b    dq 250
-    value_c   dq  500
-    byte_data   db  0x3A
-    word_data   dw  0x1234
     
-
+    value_a     dq 100
+    value_b     dq 250
+    value_c     dq 500
+    byte_data   db 0x3A
+    word_data   dw 0x1234
 
 section .text
-global main
+    global main
+
 main:
-    ;write your code here
-    xor rax, rax
+    mov rbp, rsp
+    ;ATask 1: Register Assignment
+    mov rax, [value_a]
+    mov rbx, [value_b]
+    mov rcx, [value_c] 
+    mov al,  [byte_data]
+    mov dx,  [word_data]
+
+    ;ATask 2: Register Relationships Experiment
+    mov rax, 0x123456789ABCDEF0 
+    mov al,  0x55               
+    mov ax,  0x1122 
+    mov eax, 0xAABBCCDD   
+
+    xor eax, eax
     ret
