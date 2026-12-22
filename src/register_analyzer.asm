@@ -81,23 +81,23 @@ main:
     add al, 1     
 
     ;AND
-    mov al, [bit_a]             ; AL = 0x3C (0011 1100)
-    and al, [bit_b]             ; AL = 0x3C & 0x0F = 0x0C (0000 1100)
+    mov al, [bit_a]     ; AL = 0x3C (0011 1100)
+    and al, [bit_b]     ; AL = 0x3C & 0x0F = 0x0C (0000 1100)
     mov [res_and], al
 
     ;OR
-    mov al, [bit_a]             ; AL = 0x3C (0011 1100)
-    or  al, [bit_b]             ; AL = 0x3C || 0x0F = 0x3F (0011 1111)
+    mov al, [bit_a]     ; AL = 0x3C (0011 1100)
+    or  al, [bit_b]     ; AL = 0x3C || 0x0F = 0x3F (0011 1111)
     mov [res_or], al
 
     ;XOR
-    mov al, [bit_a]             ; AL = 0x3C (0011 1100)
-    xor al, [bit_b]             ; AL = 0x3C xor 0x0F = 0x33 (0011 0011)
+    mov al, [bit_a]     ; AL = 0x3C (0011 1100)
+    xor al, [bit_b]     ; AL = 0x3C xor 0x0F = 0x33 (0011 0011)
     mov [res_xor], al
 
     ;NOT
-    mov al, [bit_a]             ; AL = 0x3C (0011 1100)
-    not al                      ; AL = not (1100 0011)
+    mov al, [bit_a]     ; AL = 0x3C (0011 1100)
+    not al              ; AL = not (1100 0011)
     mov [res_not], al
     
     xor eax, eax
