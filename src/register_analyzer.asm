@@ -6,7 +6,9 @@ section .data
     word_data   dw 0x1234
     
     numbers     dq 10, 20, 30, 40, 50
-
+    
+    bit_a       db 0x3C
+    bit_b       db 0x0F
 section .bss
     res_direct      resq 1
     res_indirect    resq 1
@@ -14,6 +16,11 @@ section .bss
     res_elem1       resq 1
     res_elem2       resq 1
     res_elem4       resq 1
+    
+    res_and         resb 1
+    res_or          resb 1
+    res_xor         resb 1
+    res_not         resb 1
     
 section .text
     global main
@@ -73,6 +80,25 @@ main:
     mov al, 127
     add al, 1     
 
+    ;AND
+    mov al, [bit_a]             ; AL = 0x3C (0011 1100)
+    and al, [bit_b]             ; AL = 0x3C & 0x0F = 0x0C (0000 1100)
+    mov [res_and], al
+
+    ;OR
+    mov al, [bit_a]             ; AL = 0x3C (0011 1100)
+    or  al, [bit_b]             ; AL = 0x3C || 0x0F = 0x3F (0011 1111)
+    mov [res_or], al
+
+    ;XOR
+    mov al, [bit_a]             ; AL = 0x3C (0011 1100)
+    xor al, [bit_b]             ; AL = 0x3C xor 0x0F = 0x33 (0011 0011)
+    mov [res_xor], al
+
+    ;NOT
+    mov al, [bit_a]             ; AL = 0x3C (0011 1100)
+    not al                      ; AL = not (1100 0011)
+    mov [res_not], al
     
     xor eax, eax
     ret
